@@ -1,8 +1,10 @@
+# Intro
+
+A self-directed project to rapidly get hands-on with Python SDKs, REST APIs, and AWS AI services - built from zero to a working multimodal data pipeline
+
 # DataCurator
 
 A Python CLI pipeline that ingests raw files (images, documents, audio), routes them through AWS AI services, scores their quality, and stores structured metadata in DynamoDB.
-
-Built as a 1-day learning project demonstrating Python SDKs, REST APIs, and AWS cloud integrations.
 
 ---
 
@@ -10,32 +12,32 @@ Built as a 1-day learning project demonstrating Python SDKs, REST APIs, and AWS 
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        DataCurator Pipeline                      │
-│                                                                   │
-│   Local files                                                     │
-│       │                                                           │
-│       ▼                                                           │
-│   S3Uploader ──────────────────────► S3 Bucket                   │
-│       │                                  │                        │
-│       ▼                                  │                        │
-│   get_analyzer()                         │                        │
-│       │                                  │                        │
-│       ├── ImageAnalyzer ◄────────── Rekognition                  │
-│       │   (labels, moderation)           │                        │
-│       │                                  │                        │
-│       ├── DocumentAnalyzer ◄─────── Textract                     │
-│       │   (text, confidence)             │                        │
-│       │                                  │                        │
+│                        DataCurator Pipeline                     │
+│                                                                 │
+│   Local files                                                   │
+│       │                                                         │
+│       ▼                                                         │
+│   S3Uploader ──────────────────────► S3 Bucket                  │
+│       │                                  │                      │
+│       ▼                                  │                      │
+│   get_analyzer()                         │                      │
+│       │                                  │                      │
+│       ├── ImageAnalyzer ◄────────── Rekognition                 │
+│       │   (labels, moderation)           │                      │
+│       │                                  │                      │
+│       ├── DocumentAnalyzer ◄─────── Textract                    │
+│       │   (text, confidence)             │                      │
+│       │                                  │                      │
 │       └── AudioAnalyzer ◄─────────  Transcribe ◄── S3 Bucket    │
-│           (transcript, words)                                     │
-│               │                                                   │
-│               ▼                                                   │
-│         QualityScorer                                             │
-│         (0.0–1.0 score)                                           │
-│               │                                                   │
-│               ▼                                                   │
-│         MetadataStore ─────────────► DynamoDB                    │
-│         (put, query GSI)                                          │
+│           (transcript, words)                                   │
+│               │                                                 │
+│               ▼                                                 │
+│         QualityScorer                                           │
+│         (0.0–1.0 score)                                         │
+│               │                                                 │
+│               ▼                                                 │
+│         MetadataStore ─────────────► DynamoDB                   │
+│         (put, query GSI)                                        │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -156,11 +158,12 @@ Create an IAM user with the following permissions:
 
 Drop files into `sample_files/`:
 
-| Type | Extension | Analyzed by |
-|------|-----------|-------------|
-| Image | `.jpg`, `.png` | Rekognition |
-| Document | `.txt`, `.pdf` | Textract |
-| Audio | `.mp3`, `.wav` | Transcribe |
+|   Type   |    Extension   | Analyzed by |
+|----------|----------------|-------------|
+| Image    | `.jpg`, `.png` | Rekognition |
+| Video    | `.mp4`, `.mov` | Rekognition |
+| Document | `.txt`, `.pdf` | Textract    |
+| Audio    | `.mp3`, `.wav` | Transcribe  |
 
 ---
 
@@ -230,10 +233,10 @@ DynamoDB rejects Python floats. Converting via string (`Decimal(str(value))`) av
 
 ## Cost awareness
 
-Run `python cleanup.py` after every session to delete S3 objects and DynamoDB items. Set a billing alert in AWS:
+Run `python cleanup.py` after every session to delete S3 objects and DynamoDB items.
 
-```
-AWS Console → Billing → Budgets → Create budget → Zero spend budget
-```
+## Next Steps
 
-This emails you if any charges are incurred, regardless of cause.
+While this project was purely for self-education purposes, I found an interesting use case to expand this project to. I'm a huge football fan. One of the coolest things I've seen watching football in recent years is how games presented on Amazon Prime will predict the probability of an offensive or defensive play using the live positions of the players on the broadcase.
+
+My goal is to discover how to recreate that on a smaller scale and, obviously, with less training data than Prime has access to. It's intimidating but also exciting.
